@@ -11,10 +11,10 @@ test('Select Item 50 from dropdown', async ({ page }) => {
  
  // keep scrolling drowpdown till item is visible
  
- await dropdown.evaluate(async (select:HTMLSelectElement)=>{
+ await dropdown.evaluate(async (select:HTMLSelectElement)=>{//select is the tag and HTMLSelectElement is type and is  fixed and same in every case
 
     while(true){
-          // Check whether Item 100 is available
+          // Check whether Item 200 is available
            const itemFound = Array.from(select.options).some(option => option.text === 'Item 200');
             if (itemFound) {
                 break
@@ -24,7 +24,7 @@ test('Select Item 50 from dropdown', async ({ page }) => {
             select.scrollTop = select.scrollHeight;
 
             // Wait for new items to load
-            await new Promise((resolve) => setTimeout(resolve, 100));
+            await new Promise((resolve) => setTimeout(resolve, 100));//100 is the sec
            
     }
 

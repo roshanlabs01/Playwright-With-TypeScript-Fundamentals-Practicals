@@ -31,7 +31,7 @@ test('Automatic Scrolling', async ({ page }) => {
     await page.waitForTimeout(3000)
     // Verify the U.S. flag is visible
     await expect(usFlag).toBeVisible(); // U.S Flag
-//basically it will not scroll the page but it will find the element thats it
+    //basically it will not scroll the page but it will find the element thats it
 });
 //----------------------------------------------------------------------------------------------------------------------------------------------
 test('Scroll by Pixel Values', async ({ page }) => {
@@ -40,13 +40,13 @@ test('Scroll by Pixel Values', async ({ page }) => {
     await page.goto(url);
 
     //await page.evaluate( ()=>window.scrollBy(0,2000) )  //Scroll by Pixel Values
-    await page.evaluate( ()=>window.scrollTo(0,2000) ) 
+    await page.evaluate(() => window.scrollTo(0, 2000))
 
     // Get the current vertical scroll position
-    const scrollPosition=await page.evaluate( ()=> window.scrollY)//This will give us how many pixel we have scrolled
-    console.log("Pixels scrolled:",scrollPosition)
+    const scrollPosition = await page.evaluate(() => window.scrollY)//This will give us how many pixel we have scrolled
+    console.log("Pixels scrolled:", scrollPosition)
     expect(scrollPosition).toBe(2000);
-//Note : This is handled by javascript vertical=Y axis and horizontal = X axis then the value position will also change for X for ex(2000,0)
+    //Note : This is handled by javascript vertical=Y axis and horizontal = X axis then the value position will also change for X for ex(2000,0)
 });
 //---------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -58,10 +58,10 @@ test('Scroll to a Specific Element', async ({ page }) => {
     // Locate the India flag
     const indiaFlag = page.getByAltText('Flag of India');
 
-  // Scroll until the India flag becomes visible
+    // Scroll until the India flag becomes visible
     await indiaFlag.scrollIntoViewIfNeeded()
 
-      await expect(indiaFlag).toBeVisible();
+    await expect(indiaFlag).toBeVisible();
 
 });
 
@@ -71,10 +71,10 @@ test('Scroll to bottom of the document', async ({ page }) => {
     // Navigate to the page
     await page.goto(url);
 
-  // Scroll to the bottom of the page
-   await page.evaluate( ()=>window.scrollTo(0,document.body.scrollHeight) ) 
+    // Scroll to the bottom of the page
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))//If we have horizontal scroll bar then use scrollWidth and for vertical its scrollHeight only
 
-   // await page.keyboard.press('End');  // Alternative
+    // await page.keyboard.press('End');  // Alternative
 
     // Verify the footer is visible
     await expect(page.locator('.text-zinc-200')).toBeVisible();
@@ -87,14 +87,14 @@ test('Scroll to bottom then top', async ({ page }) => {
     // Navigate to the page
     await page.goto(url);
 
-  // Scroll to the bottom of the page
-   await page.evaluate( ()=>window.scrollTo(0,document.body.scrollHeight) ) 
+    // Scroll to the bottom of the page
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))//If we have horizontal scroll bar then use scrollWidth and for vertical its scrollHeight only
 
-   await page.waitForTimeout(3000)
+    await page.waitForTimeout(3000)
 
-   // Scroll back to the top of the page
+    // Scroll back to the top of the page
     //await page.evaluate( ()=>window.scrollTo(0,0) ) //Scroll to the Absolute Top
 
-     await page.evaluate( ()=>window.scrollTo(0,-document.body.scrollHeight) )
+    await page.evaluate(() => window.scrollTo(0, -document.body.scrollHeight))//If we have horizontal scroll bar then use scrollWidth and for vertical its scrollHeight only
 
 });
