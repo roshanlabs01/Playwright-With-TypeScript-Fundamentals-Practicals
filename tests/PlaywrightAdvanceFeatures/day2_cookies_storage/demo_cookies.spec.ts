@@ -19,19 +19,19 @@ Browser --> context ---> page
 
 import { test, chromium } from "@playwright/test";
 
-test("Cookies demo", async()=>{
+test("Cookies demo", async () => {
 
     const browser = await chromium.launch()
     const context = await browser.newContext()
     const page = await context.newPage();
 
-   await page.goto('https://playwright.dev');
+    await page.goto('https://playwright.dev');
 
-    //Add cookies
+    //Add cookies(We create our own cookies manually)
     await context.addCookies([
-         {
+        {
             name: 'username',
-            value: 'Pavan',
+            value: 'Roshan',
             domain: 'playwright.dev',
             path: '/',
             httpOnly: false,
@@ -41,22 +41,27 @@ test("Cookies demo", async()=>{
         {
             name: 'auth_token',
             value: 'xyz123secret',
-            url: 'https://example.com' 
+            url: 'https://example.com'
         }
     ])
 
     //Get all the cookies
-    let cookies=await context.cookies()
+    let cookies = await context.cookies()
     console.log("Cookies=====>", cookies)
 
-  //Clear the cookies
-  await context.clearCookies()
-   cookies=await context.cookies()
-   console.log("After clearing Cookies=====>", cookies)
+    //count
+    console.log(cookies.length)
 
-   // Close Context
+
+
+    //Clear the cookies
+    await context.clearCookies()
+    cookies = await context.cookies()
+    console.log("After clearing Cookies=====>", cookies)
+
+    // Close Context
     await context.close();
 
     // Close Browser
-    await browser.close(); 
+    await browser.close();
 })

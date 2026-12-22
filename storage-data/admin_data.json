@@ -1,0 +1,25 @@
+{
+  "cookies": [
+    {
+      "name": "auth_session_admin",
+      "value": "authenticated",
+      "domain": "sdetqa.vercel.app",
+      "path": "/",
+      "expires": 1798542581,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "auth_session_user",
+      "value": "admin",
+      "domain": "sdetqa.vercel.app",
+      "path": "/",
+      "expires": 1798542581,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": []
+}

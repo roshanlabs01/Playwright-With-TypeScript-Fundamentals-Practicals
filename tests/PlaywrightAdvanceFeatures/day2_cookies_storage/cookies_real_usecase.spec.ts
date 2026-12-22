@@ -15,18 +15,16 @@ Open new browser → Load Cookies → Verify automatic login
 | null               | Includes all object properties (no custom filtering)      |
 | 2                  | Formats the JSON with 2-space indentation for readability |
 
-
-
 */
-
+//-----------------------------------------------------------------------------------------------------------------------------------------------
 import { test, expect } from '@playwright/test';
 import fs from 'fs';
 
-const cookieFile = './storage-data/cookies.data.json';
+const cookieFile = './storage-data/cookies.data.json';//storage data is the folder created manually in project with the path defined by default cookies will take json format only
 const appURL = 'https://sdetqa.vercel.app/login_app';
 
-// makes execution serial
-test.describe.configure({mode:'serial'})
+// To makes execution serial
+test.describe.configure({mode:'serial'})// by default parallel
 
 
 test("Login and save cookies", async({browser})=>{
@@ -35,22 +33,17 @@ test("Login and save cookies", async({browser})=>{
     const page = await context.newPage();
     await page.goto(appURL)
 
-    //Login
+    //1) Login
     await page.getByRole('textbox', { name: 'Username' }).fill('admin');
     await page.getByRole('textbox', { name: 'Password' }).fill('admin123');
     await page.getByLabel('🍪 Cookie').check();
     await page.getByRole('button', { name: 'Login' }).click();
     await expect(page.getByText('Dashboard Welcome', { exact: true })).toBeVisible()
 
-    //Get all the cookies
+    //2) Get all the cookies
     const cookies=await context.cookies()
 
-    /*
-        {
-         name:"xyz", 
-         expiry:34-343-43
-        }
-  */
+ //3) Store the cookies in external files
      // object ----> JSON String
     fs.writeFileSync(cookieFile, JSON.stringify(cookies, null, 2));
 
@@ -68,11 +61,13 @@ test("Login using saved cookies", async({browser})=>{
     //JSON String -- Object
     const savedCookies=JSON.parse(fs.readFileSync(cookieFile, 'utf8'));
 
+   //Add saved cookies on the current context
     context.addCookies(savedCookies)
 
     const page = await context.newPage();
     await page.goto(appURL)
-   // No providing any login credentials
+  
+    // Not providing any login credentials
     await expect(page.getByText('Dashboard Welcome', { exact: true })).toBeVisible()
 
      await page.waitForTimeout(5000)
