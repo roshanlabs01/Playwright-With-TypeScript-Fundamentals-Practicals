@@ -20,7 +20,7 @@ beforeAll()
 afterAll()
 
 */
-
+//---------------------------------------------------------------------------------------------------------------------------------------------------
 import { test, expect } from '@playwright/test';
 
 const URL = 'https://www.saucedemo.com/';
@@ -58,6 +58,7 @@ test.afterEach(async ({ page }, testInfo) => {
   await page.locator('#logout_sidebar_link').click();
 
   console.log('Logout completed');
+  await page.close()
 });
 
 

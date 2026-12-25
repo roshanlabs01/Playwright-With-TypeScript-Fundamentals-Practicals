@@ -41,7 +41,6 @@ test('Login using test.step()', async ({ page }) => {
 });
 
 //------------------------------------------------------------------------------------------------------------------------
-
 // Returning values from test.step()
 test('Return value from test.step()', async ({ page }) => {
 

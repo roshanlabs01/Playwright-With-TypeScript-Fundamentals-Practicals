@@ -1,10 +1,10 @@
 
 /*
 1. Run all sanity tests
-npx playwright test /tests/day24/076_tagging.spec.ts --project=chromium --grep "@sanity"
+npx playwright test tagging.spec.ts --project=chromium --grep "@sanity"
 
 2. Run all regression tests
-npx playwright test /tests/day24/076_tagging.spec.ts --project=chromium --grep "@regression"
+npx playwright test tagging.spec.ts --project=chromium --grep "@regression"
 
 3. Run tests that belong to both sanity AND regression
  npx playwright test tests/tagging.spec.ts --grep "(?=.*@sanity)(?=.*@regression)"
@@ -14,22 +14,22 @@ npx playwright test /tests/day24/076_tagging.spec.ts --project=chromium --grep "
   @sanity     -> Followed by @sanity
 
 4. Run tests that belong to either sanity OR regression
-npx playwright test /tests/day24/076_tagging.spec.ts --project=chromium --grep "@sanity|@regression"
+npx playwright test tagging.spec.ts --project=chromium --grep "@sanity|@regression"
 
 5. Run sanity tests that are NOT regression tests
-npx playwright test /tests/day24/076_tagging.spec.ts --project=chromium --grep "@sanity" --grep-invert "@regression"
+npx playwright test tagging.spec.ts --project=chromium --grep "@sanity" --grep-invert "@regression" //--grep-invert will negate
 */
-
+//-------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 import { test, expect } from '@playwright/test';
 
-//Appoach1 
+//Approach-1 
 test('@sanity @regression Check title of the home page', async ({ page }) => {
   await page.goto('https://www.google.com/');
   await expect(page).toHaveTitle('Google');
 });
 
-//Appraoch 2
+//Approach-2
 test('Check url of the home page',{tag:'@sanity'}, async ({ page }) => {
   await page.goto('https://www.google.com/');
   await expect(page).toHaveURL(/google/);
@@ -43,7 +43,7 @@ test('Check navigation to Store page', { tag: '@regression' }, async ({ page }) 
 });
 
 
-test('Check Popular on the Google Store', { tag: ['@sanity', '@regression'] }, async ({ page }) => {
+test('Check Popular on the Google Store', { tag: ['@sanity', '@regression'] }, async ({ page }) => {//for multiple tag use inside array
   await page.goto('https://www.google.com/');
   await page.locator("text='Store'").click();
   await expect(page.locator("text='Popular on the Google Store.'")).toBeVisible();
